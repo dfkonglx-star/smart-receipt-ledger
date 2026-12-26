@@ -1,0 +1,62 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+// userId is the user's Google email
+
+model Receipt {
+  id           String        @id @default(cuid())
+  userId       String
+  merchant     String
+  date         String // "2026-11-20"
+  total        Float // always RM
+  // Only for foreign currency
+  origCurrency String?
+  origAmount   Float?
+  createdAt    DateTime      @default(now())
+  items        ReceiptItem[]
+
+  @@index([userId, date])
+}
+
+model ReceiptItem {
+  id        String @id @default(cuid())
+  receiptId String
+  name      String
+  price     Float
+  quantity  Int    @default(1)
+  category  String
+
+  receipt Receipt @relation(fields: [receiptId], references: [id], onDelete: Cascade)
+
+  @@index([receiptId])
+}
+
+// category "ALL" = total budget
+model Budget {
+  id       String @id @default(cuid())
+  userId   String
+  category String
+  amount   Float
+
+  @@unique([userId, category])
+}
+
+// lastRun = last recorded month, "2026-11"
+model Recurring {
+  id         String  @id @default(cuid())
+  userId     String
+  name       String
+  amount     Float
+  category   String
+  dayOfMonth Int
+  lastRun    String?
+
+  @@index([userId])
+}

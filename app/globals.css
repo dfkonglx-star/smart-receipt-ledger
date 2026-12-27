@@ -1,0 +1,50 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Default style for tags */
+@layer base {
+  body { @apply bg-white text-slate-800 antialiased; }
+  h1 { @apply text-xl font-bold; }
+  h2 { @apply font-semibold; }
+  label { @apply block text-sm font-medium text-slate-600; }
+
+  /* 16px text stops iPhone zoom */
+  input, select {
+    @apply h-11 w-full rounded-xl border border-slate-200 bg-white px-2.5 text-base outline-none
+      placeholder:text-slate-400 focus:border-slate-400;
+  }
+  label > input, label > select { @apply mt-1.5; }
+}
+
+@layer components {
+  /* Full width on phones, with a thin line between parts */
+  .page { @apply mx-auto max-w-md divide-y divide-slate-100 px-4; }
+  .page > * { @apply py-5; }
+
+  .row    { @apply flex items-center justify-between; }
+  .total  { @apply font-mono text-2xl font-bold; }
+  .muted  { @apply text-xs text-slate-400; }
+  .link   { @apply text-xs text-slate-400 hover:text-slate-800; }
+  .btn    { @apply h-11 rounded-xl bg-slate-800 px-5 font-semibold text-white disabled:opacity-50; }
+  .add-btn { @apply fixed bottom-6 left-1/2 -translate-x-1/2 rounded-full border-0 bg-slate-800 px-7 py-4 font-semibold text-white shadow-lg; }
+  .dashed { @apply w-full cursor-pointer rounded-xl border-2 border-dashed border-slate-200 py-3 text-center text-sm; }
+
+  /* Ledger */
+  .ledger-table { @apply w-full min-w-[780px] text-left text-sm; }
+  .ledger-table th, .ledger-table td { @apply border-b border-slate-100 p-2; }
+
+  /* Chat */
+  .bubble { @apply w-fit max-w-[85%] whitespace-pre-wrap rounded-2xl px-4 py-2.5 text-sm; }
+  .chip   { @apply shrink-0 rounded-full bg-slate-100 px-3.5 py-1.5 text-xs; }
+
+  /* Zigzag bottom of the receipt on login page */
+  .torn-edge {
+    height: 8px;
+    background: conic-gradient(from -45deg at bottom, white 90deg, transparent 0) 0 0 / 16px 8px;
+  }
+
+  /* Receipt pop-up */
+  .overlay { @apply fixed inset-0 z-30 flex items-end justify-center border-0 bg-slate-900/40 p-0 sm:items-center; }
+  .sheet   { @apply grid max-h-[92dvh] w-full max-w-md gap-4 overflow-y-auto rounded-t-2xl bg-slate-50 p-5; }
+}
